@@ -1,0 +1,20 @@
+import React,{useLayoutEffect,useRef,useState} from 'react';
+import {Canvas,useFrame} from '@react-three/fiber';
+import {Line} from '@react-three/drei';
+import * as THREE from 'three';
+import gsap from 'gsap';
+import {ScrollTrigger} from 'gsap/ScrollTrigger';
+gsap.registerPlugin(ScrollTrigger);
+
+const vertex=`varying vec3 vP; uniform float uTime; void main(){vP=position; vec3 p=position*(1.0+0.025*sin(position.y*8.0+uTime)); gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`;
+const fragment=`varying vec3 vP; uniform float uTime; void main(){float band=pow(0.5+0.5*sin(vP.y*16.0-uTime*1.8),8.); gl_FragColor=vec4(mix(vec3(.13,.27,.25),vec3(.78,.98,.69),band),.32+band*.65);}`;
+function Signal({motion}){
+ const group=useRef(),mat=useRef();const uniforms=useRef({uTime:{value:0}});
+ useFrame(({clock,pointer},dt)=>{if(!motion)return;const t=clock.elapsedTime;mat.current.uniforms.uTime.value=t;group.current.rotation.y+=dt*.12;group.current.rotation.x=THREE.MathUtils.lerp(group.current.rotation.x,pointer.y*.2,.04)});
+ return <group ref={group} rotation={[.18,0,.22]}><mesh><icosahedronGeometry args={[1.65,4]}/><shaderMaterial ref={mat} uniforms={uniforms.current} vertexShader={vertex} fragmentShader={fragment} wireframe transparent depthWrite={false}/></mesh>{[0,1,2,3,4].map(i=><mesh key={i} rotation={[Math.PI/2+i*.21,i*.38,0]}><torusGeometry args={[2+i*.15,.009,8,160]}/><meshBasicMaterial color={i===2?'#dbfcae':'#587c70'} transparent opacity={.65}/></mesh>)}</group>
+}
+export default function Experience({children}){
+ const root=useRef();const [motion,setMotion]=useState(()=>!matchMedia('(prefers-reduced-motion: reduce)').matches);
+ useLayoutEffect(()=>{if(!motion)return;const ctx=gsap.context(()=>{gsap.from('.hero-copy > *',{y:30,opacity:0,duration:.95,stagger:.12,ease:'power3.out'});gsap.from('.hero-art',{opacity:0,scale:.92,duration:1.3,ease:'power2.out'});gsap.utils.toArray('.chapter').forEach(el=>gsap.from(el,{y:24,opacity:0,duration:.7,scrollTrigger:{trigger:el,start:'top 88%',once:true}}))},root);return()=>ctx.revert()},[motion]);
+ return <div ref={root} className="experience"><nav className="mast"><a href="#top" className="wordmark">W<span>↗</span> / LAB</a><div><a href="#method">Method</a><a href="#laboratory">Simulator</a><button className="motion-toggle" onClick={()=>setMotion(m=>!m)} aria-pressed={motion}>{motion?'Motion on':'Motion off'}</button></div></nav><section id="top" className="hero"><div className="hero-copy"><div className="index">01 — TRANSPORT RESEARCH / FIELD NOTES</div><h1>The science<br/>of <i>connection.</i></h1><p>What happens between sending a packet and receiving an answer? Explore the invisible mechanics of reliable transport over unreliable wireless links.</p><a className="launch" href="#laboratory">Enter the laboratory <span>↗</span></a></div><div className="hero-art" aria-hidden="true"><Canvas camera={{position:[0,1,7],fov:46}} dpr={[1,1.5]} frameloop={motion?'always':'demand'} fallback={<div className="signal-fallback"/>}><Signal motion={motion}/></Canvas><div className="art-caption">FIG 01 / SIGNAL FIELD — CONCEPTUAL</div></div><div className="hero-foot"><span>TCP NEWRENO / ADAPTIVE RECOVERY</span><span>SCROLL TO EXPLORE ↓</span></div></section><section id="method" className="method"><div className="index">02 — THE EXPERIMENT</div><h2 className="chapter">Reliability is not a given.</h2><div className="method-grid">{[['01','Transmit','Follow data and acknowledgements through a configurable wireless link.'],['02','Disrupt','Introduce independent or burst loss and inspect retransmission events.'],['03','Recover','Observe congestion-window evolution under different recovery policies.']].map(([n,t,d])=><article className="chapter" key={n}><span>{n} /</span><h3>{t}</h3><p>{d}</p></article>)}</div></section><section id="laboratory" className="lab-shell"><div className="index">03 — INTERACTIVE LABORATORY</div>{children}</section><footer className="endnote"><span>WIRELESS / TCP RESEARCH LAB</span><a href="#top">Back to top ↑</a></footer></div>
+}
