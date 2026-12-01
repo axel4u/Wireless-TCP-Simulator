@@ -7,7 +7,16 @@ import Experience from './Experience';
 import './experience.css';
 
 function Node({x,label,color}){
- return <group position={[x,0,0]}><mesh position={[0,.55,0]}><boxGeometry args={[1.2,1.1,1.2]}/><meshStandardMaterial color="#152b3d" metalness={.65} roughness={.3}/></mesh>{[0,1,2].map(i=><mesh key={i} position={[0,.25+i*.3,.61]}><boxGeometry args={[.8,.07,.02]}/><meshBasicMaterial color={color}/></mesh>)}<Html position={[0,1.65,0]} center><span className="node-label">{label}</span></Html></group>
+ return <group position={[x,0,0]}>
+ <mesh position={[0,.07,0]}><cylinderGeometry args={[.95,1.02,.14,48]}/><meshStandardMaterial color="#252f2b" metalness={.7} roughness={.32}/></mesh>
+ <mesh position={[0,.16,0]} rotation={[-Math.PI/2,0,0]}><ringGeometry args={[.85,.88,48]}/><meshBasicMaterial color={color}/></mesh>
+ {[0,1,2].map(i=><group key={i} position={[0,.32+i*.36,0]}>
+ <mesh><boxGeometry args={[1.25,.31,.91]}/><meshStandardMaterial color="#34423d" metalness={.7} roughness={.28}/></mesh>
+ <mesh position={[0,0,.46]}><boxGeometry args={[1.14,.24,.025]}/><meshStandardMaterial color="#101a17" roughness={.55}/></mesh>
+ {Array.from({length:7},(_,j)=><mesh key={j} position={[-.43+j*.075,0,.48]}><boxGeometry args={[.035,.12,.018]}/><meshStandardMaterial color="#64766b" metalness={.5}/></mesh>)}
+ <mesh position={[.43,0,.48]}><sphereGeometry args={[.035,12,12]}/><meshBasicMaterial color={color}/></mesh>
+ </group>)}
+ <Html position={[0,1.65,0]} center><span className="node-label">{label}</span></Html></group>
 }
 function Packet({record,progress}){
  const ack=record.packet_type==='ACK', direction=ack?-1:1;
@@ -16,7 +25,7 @@ function Packet({record,progress}){
 }
 function Scene({records,time,delay}){
  const active=records.filter(r=>r.time_ms<=time && time-r.time_ms<=Math.max(delay,1)).slice(-150);
- return <><ambientLight intensity={.7}/><pointLight position={[0,5,3]} intensity={45} color="#73bfff"/><Grid args={[20,20]} cellSize={.5} sectionSize={2} cellColor="#182b3e" sectionColor="#28465b" fadeDistance={22}/><Node x={-3.6} label="SENDER" color="#4de4ff"/><Node x={3.6} label="RECEIVER" color="#a995ff"/><Line points={[[-3,.8,.25],[3,.8,.25]]} color="#275a70"/><Line points={[[-3,.8,-.25],[3,.8,-.25]]} color="#705637"/>{[.65,1.05,1.45].map(r=><mesh key={r} rotation={[-Math.PI/2,0,0]} position={[0,.03,0]}><ringGeometry args={[r,r+.018,64]}/><meshBasicMaterial color="#31778b" transparent opacity={.6}/></mesh>)}{active.map((r,i)=><Packet key={i} record={r} progress={(time-r.time_ms)/Math.max(delay,1)}/>)}<OrbitControls enablePan={false} minDistance={5} maxDistance={18}/></>
+ return <><ambientLight intensity={.45}/><directionalLight position={[-4,7,3]} intensity={2.4} color="#e8f5de"/><directionalLight position={[4,3,-5]} intensity={1.6} color="#8da9d1"/><pointLight position={[0,5,3]} intensity={45} color="#73bfff"/><Grid args={[20,20]} cellSize={.5} sectionSize={2} cellColor="#182b3e" sectionColor="#28465b" fadeDistance={22}/><Node x={-3.6} label="SENDER" color="#4de4ff"/><Node x={3.6} label="RECEIVER" color="#a995ff"/><Line points={[[-3,.8,.25],[3,.8,.25]]} color="#275a70"/><Line points={[[-3,.8,-.25],[3,.8,-.25]]} color="#705637"/>{[.65,1.05,1.45].map(r=><mesh key={r} rotation={[-Math.PI/2,0,0]} position={[0,.03,0]}><ringGeometry args={[r,r+.018,64]}/><meshBasicMaterial color="#31778b" transparent opacity={.6}/></mesh>)}{active.map((r,i)=><Packet key={i} record={r} progress={(time-r.time_ms)/Math.max(delay,1)}/>)}<OrbitControls enablePan={false} minDistance={5} maxDistance={18}/></>
 }
 const defaults={scenario:'baseline',packets:20,loss:.1,delay_ms:25,rto_ms:100,seed:7,signal_dbm:-65,queue_delay_ms:0,loss_mode:'shared',channel_model:'independent'};
 function App(){
