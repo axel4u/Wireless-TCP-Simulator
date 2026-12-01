@@ -11,3 +11,5 @@
 .lab-shell .intro{animation:none}.lab-shell .metric small{color:#b5c2b5}
 @media(pointer:coarse){.experience button,.motion-toggle{min-height:44px}.mast a{padding-block:10px}}
 @media(prefers-reduced-motion:reduce){.experience button,.launch{transition:none}.experience button:active,.launch:active{transform:none}}
+
+.section-index{font:10px/1.5 ui-monospace,monospace;letter-spacing:.12em;color:#a0aaa0;margin-bottom:6px}.lab-shell h2{letter-spacing:-.035em;font-weight:500}.lab-shell .metric{border-top:2px solid #64766b}.lab-shell .metric:first-child{border-top-color:var(--signal)}.lab-shell .metric strong{letter-spacing:-.055em}.lab-shell .panelhead{align-items:center}.lab-shell .controls label{font-size:12px}.lab-shell .controls :is(input,select){min-height:36px}.lab-shell .log>div:not(.section-index){border-bottom:1px solid var(--rule);padding-block:7px;font-variant-numeric:tabular-nums}
