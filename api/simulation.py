@@ -31,7 +31,7 @@ def run_simulation(
 ) -> dict:
     """Run one simulation and return metrics plus time-series data."""
     scheduler = EventScheduler()
-    trace = SharedLossTrace(loss, seed=seed) if loss_mode == "shared" else None
+    trace = SharedLossTrace(loss, seed=seed) if loss_mode == "shared" and channel_model == "independent" else None
     burst_model = GilbertElliottLoss(
         good_to_bad_probability=good_to_bad_probability,
         bad_to_good_probability=bad_to_good_probability,
