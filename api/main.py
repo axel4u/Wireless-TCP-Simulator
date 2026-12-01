@@ -40,3 +40,11 @@ def health():
 @app.post("/api/simulate")
 def simulate(request: SimulationRequest):
     return json_safe(run_simulation(**request.model_dump()))
+
+# Serve the compiled frontend when deployed as a single container.
+from pathlib import Path
+from fastapi.staticfiles import StaticFiles
+
+static_dir = Path(__file__).resolve().parent.parent / "static"
+if static_dir.is_dir():
+    app.mount("/", StaticFiles(directory=static_dir, html=True), name="frontend")
