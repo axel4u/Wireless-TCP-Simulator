@@ -25,3 +25,6 @@ This file is a project-specific synthesis, not a full installation of upstream p
 - npx skills add https://github.com/Leonxlnx/taste-skill --skill design-taste-frontend
 
 Read upstream instructions when available; do not run unreviewed hooks or enable telemetry automatically.
+
+## Interaction acceptance criteria
+Keyboard-operable workflows, visible focus and grouped focus-within; manage focus on dialogs and return it on close. Minimum 24px targets and 44px mobile targets; mobile inputs at least 16px; never restrict zoom or paste. Preserve input values and focus during rendering/hydration. Keep loading labels stable, delay indicators 200ms and retain visible indicators 350ms. Persist shareable configuration in URL and restore on history navigation. Use optimistic updates only for reversible, predictable mutations; never fabricate simulation results. Verify with browser tests.
