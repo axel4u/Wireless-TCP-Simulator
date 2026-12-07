@@ -18,7 +18,7 @@ for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
 }
 
  test.describe('cinematic motion',()=>{
- test.use({reducedMotion:'no-preference',video:'on',viewport:{width:1440,height:900}});
+ test.use({reducedMotion:'no-preference',viewport:{width:1440,height:900}});
  test('hero entrance, scroll choreography and motion toggle',async({page})=>{
  const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('/');
  await expect(page.getByRole('button',{name:'Motion on'})).toBeVisible();
