@@ -3,7 +3,7 @@ from typing import Literal
 import math
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
-from api.simulation import run_simulation
+from backend.simulation import run_simulation
 
 app = FastAPI(title="Wireless TCP Simulator API", version="2.0")
 

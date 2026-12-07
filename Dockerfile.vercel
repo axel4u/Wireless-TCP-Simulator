@@ -17,7 +17,7 @@ COPY requirements-vercel.txt ./
 RUN python -m pip install --no-cache-dir -r requirements-vercel.txt
 
 COPY simulator/ simulator/
-COPY api/ api/
+COPY backend/ backend/
 COPY --from=frontend /build/dist /app/static
 
 RUN useradd --create-home --uid 10001 appuser && \
@@ -27,4 +27,4 @@ USER appuser
 
 EXPOSE 8000
 
-CMD ["sh", "-c", "uvicorn api.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
+CMD ["sh", "-c", "uvicorn backend.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
